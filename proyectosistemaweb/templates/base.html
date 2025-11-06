@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Registrar Estudiante{% endblock %}
+
+{% block content %}
+<h2>Registro de Estudiante</h2>
+
+<form action="/registrar" method="POST" class="formulario">
+  <label for="ci">Cédula de Identidad:</label>
+  <input type="text" id="ci" name="ci" required>
+
+  <label for="rude">RUDE:</label>
+  <input type="text" id="rude" name="rude" required>
+
+  <label for="nombre">Nombre Completo:</label>
+  <input type="text" id="nombre" name="nombre" required>
+
+  <!-- 🔹 SELECCIÓN DE GRADO -->
+  <label for="curso">Grado / Curso:</label>
+  <select id="curso" name="curso" required>
+    <optgroup label="Educación Inicial">
+      <option value="1ro de Inicial">1ro de Inicial</option>
+      <option value="2do de Inicial">2do de Inicial</option>
+    </optgroup>
+
+    <optgroup label="Educación Primaria">
+      <option value="1ro de Primaria">1ro de Primaria</option>
+      <option value="2do de Primaria">2do de Primaria</option>
+      <option value="3ro de Primaria">3ro de Primaria</option>
+      <option value="4to de Primaria">4to de Primaria</option>
+      <option value="5to de Primaria">5to de Primaria</option>
+      <option value="6to de Primaria">6to de Primaria</option>
+    </optgroup>
+
+    <optgroup label="Educación Secundaria">
+      <option value="1ro de Secundaria">1ro de Secundaria</option>
+      <option value="2do de Secundaria">2do de Secundaria</option>
+      <option value="3ro de Secundaria">3ro de Secundaria</option>
+      <option value="4to de Secundaria">4to de Secundaria</option>
+      <option value="5to de Secundaria">5to de Secundaria</option>
+      <option value="6to de Secundaria">6to de Secundaria</option>
+    </optgroup>
+  </select>
+
+  <!-- 🔹 SELECCIÓN DE PARALELO -->
+  <label for="paralelo">Paralelo:</label>
+  <select id="paralelo" name="paralelo" required>
+    <option value="A">A</option>
+    <option value="B">B</option>
+  </select>
+
+  <label for="correo">Correo Electrónico:</label>
+  <input type="email" id="correo" name="correo">
+
+  <label for="telefono">Teléfono:</label>
+  <input type="text" id="telefono" name="telefono">
+
+  <button type="submit">Registrar</button>
+</form>
+{% endblock %}
